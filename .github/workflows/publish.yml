@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   dispatch:
     if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions: { actions: write, contents: read }
     steps:
