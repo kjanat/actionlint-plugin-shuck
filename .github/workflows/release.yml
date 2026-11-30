@@ -33,7 +33,7 @@ jobs:
           path: .
       - name: Publish the checked package and verify the registry installation
         id: publish
-        uses: kjanat/actionlint-registry/publish@3e22ea429bfe71f66dfed27ff92f364b14caabcc # master
+        uses: kjanat/actionlint-registry/publish@17565ded23ab0d184f6229f32d8cffb906263255 # master
         with:
           asset: plugin.wasm
           sha256: ${{ needs.check.outputs.sha256 }}
