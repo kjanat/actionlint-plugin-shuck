@@ -105,3 +105,17 @@ The host tests load the component through actionlint. They cover dialects,
 workflows, composite actions, configuration, suppressions and Unicode positions.
 They also apply a fix and analyze the result again. Rust tests cover the mapping
 of Shuck diagnostics and edits.
+
+CI runs these checks on every pull request and push to master. It also installs
+`plugin.wasm` from a local registry catalogue and runs `tests/installation.ts`
+against the installed plugin.
+
+## Release
+
+Set `version` in `Cargo.toml` and merge the change to master. Then push a tag
+named after that version, such as `v0.1.3`, on the merged commit. The release
+workflow runs the CI checks again and stops if the tag and the version differ. It
+then publishes the checked files as an immutable GitHub release and submits
+`plugin.wasm` to the actionlint registry. The workflow waits until the registry
+publishes the version, then installs it from the public catalogue and runs
+`tests/installation.ts` again.
