@@ -2,6 +2,12 @@ name: Release
 
 on:
   push: { tags: ["v*"] }
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing immutable release tag to submit to the registry
+        required: true
+        type: string
 
 permissions: {}
 
@@ -11,10 +17,12 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name == 'push'
     permissions: { contents: read }
     uses: $/.github/workflows/ci.yml
 
   publish:
+    if: github.event_name == 'push'
     name: Release and submit to the registry
     needs: check
     runs-on: ubuntu-26.04
@@ -48,3 +56,29 @@ jobs:
             publication.json
             installation.json
           if-no-files-found: warn
+
+  resubmit:
+    name: Submit an existing release to the registry
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions: { contents: read, id-token: write }
+    steps:
+      - name: Read the immutable release asset digest
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          release="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}")"
+          digest="$(jq -er 'if .immutable == true and .draft == false
+                            then .assets[] | select(.name == "plugin.wasm") | .digest | sub("^sha256:"; "")
+                            else error("release is not immutable") end' <<< "$release")"
+          printf 'sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Submit the existing release
+        uses: kjanat/actionlint-registry@d92029f6a9215e47029c27ef336c532a216bbd7b # master
+        with:
+          tag: ${{ inputs.tag }}
+          asset: plugin.wasm
+          sha256: ${{ steps.release.outputs.sha256 }}
+          kind: component
