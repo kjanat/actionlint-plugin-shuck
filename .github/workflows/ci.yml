@@ -21,9 +21,9 @@ jobs:
     permissions: { contents: read }
     outputs: { sha256: "${{ steps.candidate.outputs.sha256 }}" }
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@v5
       - name: Install the pinned Rust toolchain and WebAssembly target
         run: rustup toolchain install
       - name: Check that the tag matches the Cargo version
@@ -44,12 +44,12 @@ jobs:
       - name: Typecheck
         run: mise run typecheck
       - name: Formatting
-        uses: kjanat/dprint-check@b6a885d3403db5e40ed59f2c27917d758381f577 # v3
+        uses: kjanat/dprint-check@v3
       - name: Build and package plugin.wasm
         run: mise run package
       - name: Install the package and run the installation fixture
         id: candidate
-        uses: kjanat/actionlint-registry/check@b43f24a4038a2e0a53a8def8ed421b01b42e0968 # master
+        uses: kjanat/actionlint-registry/check@action/v1
         with:
           artifact: artifacts/plugin.wasm
           fixture: tests/installation.ts
@@ -57,12 +57,12 @@ jobs:
       - name: Host tests
         env: { ACTIONLINT: "${{ steps.candidate.outputs.actionlint }}" }
         run: bun run test
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7
         with:
           name: actionlint-plugin-shuck
           path: artifacts/
           if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7
         with:
           name: candidate-verification
           path: candidate.json
