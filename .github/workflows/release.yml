@@ -76,7 +76,7 @@ jobs:
                             else error("release is not immutable") end' <<< "$release")"
           printf 'sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
       - name: Submit the existing release
-        uses: kjanat/actionlint-registry@d92029f6a9215e47029c27ef336c532a216bbd7b # master
+        uses: kjanat/actionlint-registry@b43f24a4038a2e0a53a8def8ed421b01b42e0968 # master
         with:
           tag: ${{ inputs.tag }}
           asset: plugin.wasm
