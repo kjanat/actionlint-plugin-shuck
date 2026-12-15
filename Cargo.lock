@@ -458,18 +458,18 @@ checksum = "dc6fe69c597f9c37bfeeeeeb33da3530379845f10be461a66d16d03eca2ded77"
 
 [[package]]
 name = "shuck-ast"
-version = "0.2.12"
+version = "0.2.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0aebe24833955e3a3188db994fad4235d3c15bcbf23bc2ff14bed7d5f8844306"
+checksum = "2ccc8861ff2cc3995b71c305ae8dc9b6b2c5e56d5aaa0a5b321ba737f46d86a4"
 dependencies = [
  "compact_str",
 ]
 
 [[package]]
 name = "shuck-indexer"
-version = "0.2.12"
+version = "0.2.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd184f0a3ccdfb041ddd628edd963be5635efdcf3d6878c24b8e7b430b21e9be"
+checksum = "bd616fb7c9d91d6c554d8c6e6d18e7d742df00a4367fb24cb8425a7789d7fa90"
 dependencies = [
  "shuck-ast",
  "shuck-parser",
@@ -477,9 +477,9 @@ dependencies = [
 
 [[package]]
 name = "shuck-linter"
-version = "0.2.12"
+version = "0.2.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31fbad4956fa1cfc9c01c8dfa1e290f25a216fb67fe47ed9fc212d44584d0c07"
+checksum = "56962d5f89357aa26e044f12615123a11416ac4099901d3cde0be651dc0ba7cc"
 dependencies = [
  "anyhow",
  "compact_str",
@@ -497,9 +497,9 @@ dependencies = [
 
 [[package]]
 name = "shuck-parser"
-version = "0.2.12"
+version = "0.2.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd7a75704d1d3983972e317b55971390f9a80c4db0af9982a3473334658ffecb"
+checksum = "025fb835e52d96f71e3b54f92d6b613e10d668a116572b6bc4bcf1f63b05e827"
 dependencies = [
  "memchr",
  "shuck-ast",
@@ -508,9 +508,9 @@ dependencies = [
 
 [[package]]
 name = "shuck-semantic"
-version = "0.2.12"
+version = "0.2.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf25854bdad45213d62c793485a48a1a2a831b12826beb4b6b8eea97c31408c0"
+checksum = "62f02bb9fcac91a377d09fcb539717c6faa9edf5513d5a0c52c34fd936adb4ec"
 dependencies = [
  "bitflags",
  "compact_str",
