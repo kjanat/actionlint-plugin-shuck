@@ -44,7 +44,7 @@ jobs:
       - name: Typecheck
         run: mise run typecheck
       - name: Formatting
-        uses: kjanat/dprint-check@v3
+        uses: kjanat/dprint-check@v4
       - name: Build and package plugin.wasm
         run: mise run package
       - name: Install the package and run the installation fixture
