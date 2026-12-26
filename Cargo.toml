@@ -20,7 +20,7 @@ path              = "src/bin/package.rs"
 required-features = ["package"]
 
 [dependencies]
-actionlint-extension-api = { git = "https://github.com/kjanat/actionlint", rev = "90fb78066725ec0f65f6fd4964574c38dc162649", features = [
+actionlint-extension-api = { git = "https://github.com/kjanat/actionlint", rev = "485fa802a118602f93038ede4d0fa6094d757b59", features = [
   "script-environments",
   "shell-script-inputs"
 ] }
