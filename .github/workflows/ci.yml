@@ -36,7 +36,7 @@ jobs:
         run: mise run typecheck
       - name: Formatting
         uses: kjanat/dprint-check@v4
-      - uses: $/
+      - uses: $/.github/actions/build
         id: build
       - name: Check packaged release version
         if: github.ref_type == 'tag'
