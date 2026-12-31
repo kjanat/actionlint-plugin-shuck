@@ -15,7 +15,7 @@ const resultSchema = z.object({
 		start: position,
 		end: position,
 		fixes: z.array(z.object({
-			applicability: z.string(),
+			applicability: z.string().optional(),
 			edits: z.array(z.object({ path: z.string(), start: position, end: position, replacement: z.string() })),
 		})).optional(),
 	})),
