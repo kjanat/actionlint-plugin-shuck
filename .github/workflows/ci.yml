@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: jdx/mise-action@v5
+      - uses: kjanat/mise-action@v6
       - name: Install the pinned Rust toolchain and WebAssembly target
         run: rustup toolchain install
       - name: Check that the tag matches the Cargo version
