@@ -29,24 +29,23 @@ jobs:
     timeout-minutes: 45
     permissions: { contents: write, id-token: write }
     steps:
-      - uses: actions/checkout@v7
-        with: { persist-credentials: false }
       - uses: actions/download-artifact@v8
         with:
           name: actionlint-plugin-shuck
-          path: artifacts
+          path: ${{ runner.temp }}/artifacts
       - uses: actions/download-artifact@v8
         with:
           name: candidate-verification
-          path: .
+          path: ${{ runner.temp }}/verification
       - name: Publish the checked package and verify the registry installation
         id: publish
         uses: kjanat/actionlint-registry/publish@action/v1
         with:
+          directory: ${{ runner.temp }}/artifacts
           asset: plugin.wasm
           sha256: ${{ needs.check.outputs.sha256 }}
-          candidate-receipt: candidate.json
-          fixture: tests/installation.ts
+          candidate-receipt: ${{ runner.temp }}/verification/candidate.json
+          fixture: ${{ runner.temp }}/verification/tests/installation.ts
       - name: Keep the publication receipt
         if: always() && steps.publish.outputs.submission-id != ''
         uses: actions/upload-artifact@v7

@@ -21,39 +21,28 @@ jobs:
     permissions: { contents: read }
     outputs: { sha256: "${{ steps.candidate.outputs.sha256 }}" }
     steps:
-      - uses: actions/checkout@v7
-        with: { persist-credentials: false }
-      - uses: kjanat/mise-action@v6
-      - name: Install the pinned Rust toolchain and WebAssembly target
-        run: rustup toolchain install
-      - name: Install test dependencies
-        run: bun install --frozen-lockfile
-      - name: Rust tests
-        run: mise run test
-      - name: Clippy
-        run: mise run lint
-      - name: Typecheck
-        run: mise run typecheck
-      - name: Formatting
-        uses: kjanat/dprint-check@v4
       - uses: $/
+        id: build
       - name: Install the package and run the installation fixture
         id: candidate
         uses: kjanat/actionlint-registry/check@action/v1
         with:
-          artifact: artifacts/plugin.wasm
-          fixture: tests/installation.ts
-          report: candidate.json
+          artifact: ${{ steps.build.outputs.path }}/artifacts/plugin.wasm
+          fixture: ${{ steps.build.outputs.path }}/tests/installation.ts
+          report: ${{ steps.build.outputs.path }}/candidate.json
       - name: Host tests
+        working-directory: ${{ steps.build.outputs.path }}
         env: { ACTIONLINT: "${{ steps.candidate.outputs.actionlint }}" }
         run: bun run test
       - uses: actions/upload-artifact@v7
         with:
           name: actionlint-plugin-shuck
-          path: artifacts/
+          path: ${{ steps.build.outputs.path }}/artifacts/
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: candidate-verification
-          path: candidate.json
+          path: |
+            ${{ steps.build.outputs.path }}/candidate.json
+            ${{ steps.build.outputs.path }}/tests/installation.ts
           if-no-files-found: error
