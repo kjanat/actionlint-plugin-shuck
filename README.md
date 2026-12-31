@@ -112,10 +112,10 @@ against the installed plugin.
 
 ## Release
 
-Set `version` in `Cargo.toml` and merge the change to master. Then push a tag
-named after that version, such as `v0.1.3`, on the merged commit. The release
-workflow runs the CI checks again and stops if the tag and the version differ. It
-then publishes the checked files as an immutable GitHub release and submits
-`plugin.wasm` to the actionlint registry. The workflow waits until the registry
+Push a signed tag such as `v0.1.4` on the merged master commit. The build action
+packages the plugin from its own source archive, and the Rust packager reads the
+exported `VERSION` file. Cargo.toml and Cargo.lock retain `0.0.0`.
+The release workflow runs the CI checks again, publishes the checked files as an
+immutable GitHub release and submits `plugin.wasm` to the actionlint registry. The workflow waits until the registry
 publishes the version, then installs it from the public catalogue and runs
 `tests/installation.ts` again.

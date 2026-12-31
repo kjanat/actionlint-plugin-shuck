@@ -26,15 +26,6 @@ jobs:
       - uses: kjanat/mise-action@v6
       - name: Install the pinned Rust toolchain and WebAssembly target
         run: rustup toolchain install
-      - name: Check that the tag matches the Cargo version
-        if: github.ref_type == 'tag'
-        env: { TAG: "${{ github.ref_name }}" }
-        run: |
-          version="$(cargo metadata --locked --no-deps --format-version 1 | jq -er '.packages[] | select(.name == "actionlint-plugin-shuck") | .version')"
-          if [[ "$TAG" != "v$version" ]]; then
-            printf '::error::Tag %s does not match Cargo.toml version %s.\n' "$TAG" "$version"
-            exit 1
-          fi
       - name: Install test dependencies
         run: bun install --frozen-lockfile
       - name: Rust tests
@@ -45,25 +36,33 @@ jobs:
         run: mise run typecheck
       - name: Formatting
         uses: kjanat/dprint-check@v4
-      - name: Build and package plugin.wasm
-        run: mise run package
+      - uses: $/.github/actions/build
+        id: build
+      - name: Check packaged release version
+        if: github.ref_type == 'tag'
+        env: { METADATA: "${{ steps.build.outputs.path }}/metadata.json" }
+        run: test "$(jq -er .plugin_version "$METADATA")" = "${GITHUB_REF_NAME#v}"
       - name: Install the package and run the installation fixture
         id: candidate
         uses: kjanat/actionlint-registry/check@action/v1
         with:
-          artifact: artifacts/plugin.wasm
+          artifact: ${{ steps.build.outputs.path }}/plugin.wasm
           fixture: tests/installation.ts
           report: candidate.json
       - name: Host tests
-        env: { ACTIONLINT: "${{ steps.candidate.outputs.actionlint }}" }
-        run: bun run test
+        env:
+          ACTIONLINT: ${{ steps.candidate.outputs.actionlint }}
+          ACTIONLINT_PLUGIN_WASM: ${{ steps.build.outputs.path }}/plugin.wasm
+        run: mise run --skip-deps test:host
       - uses: actions/upload-artifact@v7
         with:
           name: actionlint-plugin-shuck
-          path: artifacts/
+          path: ${{ steps.build.outputs.path }}/
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: candidate-verification
-          path: candidate.json
+          path: |
+            candidate.json
+            tests/installation.ts
           if-no-files-found: error
