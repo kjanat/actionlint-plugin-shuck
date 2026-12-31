@@ -24,7 +24,7 @@ const resultSchema = z.object({
 const executable = process.env.ACTIONLINT;
 if (!executable) throw new Error('Set ACTIONLINT to the path of an actionlint v2 executable before running the tests.');
 const actionlint = resolve(executable);
-const component = resolve('artifacts/plugin.wasm');
+const component = resolve(process.env.ACTIONLINT_PLUGIN_WASM ?? 'artifacts/plugin.wasm');
 const plugin = process.env.ACTIONLINT_PLUGIN;
 let directory: string;
 
