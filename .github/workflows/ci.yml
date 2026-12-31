@@ -39,7 +39,7 @@ jobs:
       - uses: $/
       - name: Install the package and run the installation fixture
         id: candidate
-        uses: kjanat/actionlint-registry/check@3257d88654d8bf0d37b4b67fd143b62983f9cf18
+        uses: kjanat/actionlint-registry/check@action/v1
         with:
           artifact: artifacts/plugin.wasm
           fixture: tests/installation.ts
