@@ -41,7 +41,7 @@ jobs:
           path: .
       - name: Publish the checked package and verify the registry installation
         id: publish
-        uses: kjanat/actionlint-registry/publish@action/v1
+        uses: kjanat/actionlint-registry/publish@3257d88654d8bf0d37b4b67fd143b62983f9cf18
         with:
           asset: plugin.wasm
           sha256: ${{ needs.check.outputs.sha256 }}
@@ -76,7 +76,7 @@ jobs:
                             else error("release is not immutable") end' <<< "$release")"
           printf 'sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
       - name: Submit the existing release
-        uses: kjanat/actionlint-registry@action/v1
+        uses: kjanat/actionlint-registry@3257d88654d8bf0d37b4b67fd143b62983f9cf18
         with:
           tag: ${{ inputs.tag }}
           asset: plugin.wasm

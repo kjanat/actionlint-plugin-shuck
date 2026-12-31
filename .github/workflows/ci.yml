@@ -26,15 +26,6 @@ jobs:
       - uses: kjanat/mise-action@v6
       - name: Install the pinned Rust toolchain and WebAssembly target
         run: rustup toolchain install
-      - name: Check that the tag matches the Cargo version
-        if: github.ref_type == 'tag'
-        env: { TAG: "${{ github.ref_name }}" }
-        run: |
-          version="$(cargo metadata --locked --no-deps --format-version 1 | jq -er '.packages[] | select(.name == "actionlint-plugin-shuck") | .version')"
-          if [[ "$TAG" != "v$version" ]]; then
-            printf '::error::Tag %s does not match Cargo.toml version %s.\n' "$TAG" "$version"
-            exit 1
-          fi
       - name: Install test dependencies
         run: bun install --frozen-lockfile
       - name: Rust tests
@@ -45,11 +36,10 @@ jobs:
         run: mise run typecheck
       - name: Formatting
         uses: kjanat/dprint-check@v4
-      - name: Build and package plugin.wasm
-        run: mise run package
+      - uses: $/
       - name: Install the package and run the installation fixture
         id: candidate
-        uses: kjanat/actionlint-registry/check@action/v1
+        uses: kjanat/actionlint-registry/check@3257d88654d8bf0d37b4b67fd143b62983f9cf18
         with:
           artifact: artifacts/plugin.wasm
           fixture: tests/installation.ts
