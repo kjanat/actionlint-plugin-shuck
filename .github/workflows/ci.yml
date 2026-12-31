@@ -27,22 +27,22 @@ jobs:
         id: candidate
         uses: kjanat/actionlint-registry/check@action/v1
         with:
-          artifact: ${{ steps.build.outputs.path }}/artifacts/plugin.wasm
-          fixture: ${{ steps.build.outputs.path }}/tests/installation.ts
-          report: ${{ steps.build.outputs.path }}/candidate.json
+          artifact: ${{ steps.build.outputs.path }}/plugin.wasm
+          fixture: ${{ steps.build.outputs.source }}/tests/installation.ts
+          report: ${{ steps.build.outputs.source }}/candidate.json
       - name: Host tests
-        working-directory: ${{ steps.build.outputs.path }}
+        working-directory: ${{ steps.build.outputs.source }}
         env: { ACTIONLINT: "${{ steps.candidate.outputs.actionlint }}" }
         run: bun run test
       - uses: actions/upload-artifact@v7
         with:
           name: actionlint-plugin-shuck
-          path: ${{ steps.build.outputs.path }}/artifacts/
+          path: ${{ steps.build.outputs.path }}/
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: candidate-verification
           path: |
-            ${{ steps.build.outputs.path }}/candidate.json
-            ${{ steps.build.outputs.path }}/tests/installation.ts
+            ${{ steps.build.outputs.source }}/candidate.json
+            ${{ steps.build.outputs.source }}/tests/installation.ts
           if-no-files-found: error

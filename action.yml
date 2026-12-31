@@ -2,8 +2,11 @@ name: Build the Shuck plugin
 description: Test and package the plugin from the action's own source archive.
 outputs:
   path:
-    description: Path to the plugin source archive.
+    description: Path to the plugin package.
     value: ${{ github.action_path }}/artifacts
+  source:
+    description: Path to the plugin source archive.
+    value: ${{ github.action_path }}
 runs:
   using: composite
   steps:
