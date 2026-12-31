@@ -37,7 +37,13 @@ jobs:
       - name: Formatting
         uses: kjanat/dprint-check@v4
       - uses: $/.github/actions/build
+      - name: Locate the built package
         id: build
+        run: |
+          shopt -s nullglob
+          packages=("$RUNNER_TEMP/../_actions/$GITHUB_REPOSITORY"/*/artifacts/plugin.wasm)
+          [[ ${#packages[@]} == 1 && -f "${packages[0]}" ]]
+          printf 'path=%s\n' "$(realpath "$(dirname "${packages[0]}")")" >> "$GITHUB_OUTPUT"
       - name: Check packaged release version
         if: github.ref_type == 'tag'
         env: { METADATA: "${{ steps.build.outputs.path }}/metadata.json" }
