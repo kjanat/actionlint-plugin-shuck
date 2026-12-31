@@ -33,7 +33,7 @@ jobs:
       - name: Host tests
         working-directory: ${{ steps.build.outputs.source }}
         env: { ACTIONLINT: "${{ steps.candidate.outputs.actionlint }}" }
-        run: bun run test
+        run: mise run --skip-deps test:host
       - uses: actions/upload-artifact@v7
         with:
           name: actionlint-plugin-shuck
