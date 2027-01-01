@@ -30,7 +30,7 @@ toml         = { version = "1", default-features = false, features = ["parse", "
 
 [dependencies.actionlint-extension-api]
 git      = "https://github.com/kjanat/actionlint"
-rev      = "8245a0ed1b1be2d4d703af400649495ac7284d33"
+rev      = "6490ebcf52a59adc7e153773708816f82a8cabb4"
 features = ["script-environments", "shell-script-inputs"]
 
 [profile.dev]
